@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Deployment Status</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid #334155;
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      background-color: #10b981;
+      color: #064e3b;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-weight: bold;
+      font-size: 0.875rem;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .pipeline-steps {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .step {
+      flex: 1;
+      min-width: 120px;
+      background-color: #0f172a;
+      padding: 1rem;
+      border-radius: 6px;
+      border-left: 4px solid #10b981;
+    }
+    .step-title {
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .step-status {
+      font-weight: bold;
+      margin-top: 0.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid #334155;
+    }
+    th {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1 style="margin: 0;">DevOps Service Dashboard</h1>
+        <p style="margin: 0.25rem 0 0; color: #94a3b8;">Environment: Production (v2.4.1)</p>
+      </div>
+      <span class="badge">● System Healthy</span>
+    </header>
+
+    <div class="card">
+      <h2 style="margin-top: 0;">CI/CD Pipeline Stages</h2>
+      <div class="pipeline-steps">
+        <div class="step">
+          <div class="step-title">1. Code & Lint</div>
+          <div class="step-status">Passed (12s)</div>
+        </div>
+        <div class="step">
+          <div class="step-title">2. Unit Tests</div>
+          <div class="step-status">Passed (34s)</div>
+        </div>
+        <div class="step">
+          <div class="step-title">3. Docker Build</div>
+          <div class="step-status">Passed (48s)</div>
+        </div>
+        <div class="step">
+          <div class="step-title">4. K8s Deploy</div>
+          <div class="step-status">Active (15s)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top: 0;">Cluster & Container Metrics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Service / Pod</th>
+            <th>Status</th>
+            <th>Uptime</th>
+            <th>CPU / Memory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>web-frontend-7d9f8b</td>
+            <td>Running</td>
+            <td>14d 6h</td>
+            <td>12% / 256Mi</td>
+          </tr>
+          <tr>
+            <td>api-gateway-4c2a1e</td>
+            <td>Running</td>
+            <td>14d 6h</td>
+            <td>28% / 512Mi</td>
+          </tr>
+          <tr>
+            <td>redis-cache-9f1b3d</td>
+            <td>Running</td>
+            <td>30d 2h</td>
+            <td>5% / 128Mi</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
